@@ -1360,7 +1360,7 @@ public class GetExtractById extends Check {
                             .findFirst();
 
                     if (localisationCHV1LocalisedMText.isPresent()) {
-                        if (!localisationCHV1LocalisedMText.get().getText().equals(text)) {
+                        if (!text.startsWith(localisationCHV1LocalisedMText.get().getText())) {
                             isValid = false;
                             result.addMessage("Disclaimer Validation",
                                 ValidatorMessage.error(
