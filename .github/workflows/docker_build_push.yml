@@ -69,6 +69,10 @@ jobs:
           context: .
           file: ./docker-oereb/Dockerfile
           push: true
+          # Lambda rejects an OCI image index with attestation manifests (provenance/SBOM).
+          # Push a single image manifest so the ECR updater can deploy it to the Lambda.
+          provenance: false
+          sbom: false
           tags: |
             ${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPOSITORY }}:latest
             ${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPOSITORY }}:${{ steps.version.outputs.version }}
